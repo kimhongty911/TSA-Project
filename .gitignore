@@ -1,0 +1,14 @@
+# Lecture slides: course material, kept on our computers only
+Slide/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

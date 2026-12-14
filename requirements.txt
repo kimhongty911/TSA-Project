@@ -1,0 +1,6 @@
+# Python packages for the rice price forecasting project
+pandas
+numpy
+matplotlib
+statsmodels
+jupyter

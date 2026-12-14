@@ -1,0 +1,5 @@
+Model,MAE,RMSE,MASE
+SES,91.1,112.3,0.47
+SARIMA,136.4,146.2,0.71
+Holt (damped),161.9,192.7,0.84
+Holt-Winters,209.5,223.8,1.09

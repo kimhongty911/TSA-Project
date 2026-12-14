@@ -1,0 +1,8 @@
+,mean MAE
+Naive,252.6
+SES,252.6
+Holt (damped),258.0
+Holt-Winters,259.5
+Drift,273.6
+SARIMA,279.3
+Seasonal naive,429.2
