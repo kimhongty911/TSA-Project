@@ -66,7 +66,7 @@ test Dec 2023 – Nov 2026 (36).
 
 **Forecast protocol (identical for every model):** every month is a forecast origin. At each origin a model is refitted
 on all months up to the origin and forecasts the next **12 months in one go**; no actual price from inside those 12
-months is used. Validation uses 25 origins (Nov 2020 – Nov 2022) and the test uses 25 origins (Nov 2023 – Nov 2025),
+months is used. A month's price counts as known once that month ends, and enters the history from the next origin on. Validation uses 25 origins (Nov 2020 – Nov 2022) and the test uses 25 origins (Nov 2023 – Nov 2025),
 so each model is scored on 300 forecasts per period with MAE and RMSE in KHR per kg.
 
 **Leakage safeguards**
