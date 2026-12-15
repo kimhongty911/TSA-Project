@@ -1,4 +1,0 @@
-Model,MAE,RMSE,MASE
-Drift,71.0,86.7,0.37
-Naive,91.1,112.3,0.47
-Seasonal naive,224.0,292.4,1.17

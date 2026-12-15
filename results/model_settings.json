@@ -1,0 +1,14 @@
+{
+  "sarima_order": [
+    1,
+    1,
+    0
+  ],
+  "sarima_seasonal_order": [
+    1,
+    0,
+    1,
+    12
+  ],
+  "chosen_by": "lowest AIC on the training months (Jan 2007 - Nov 2020), d = 1, D = 0"
+}

@@ -1,5 +1,6 @@
-# Lecture slides: course material, kept on our computers only
+# Lecture slides and the lecturer's guide/practice package: kept on our computers only
 Slide/
+Project_guide/
 
 # Python
 __pycache__/
@@ -7,6 +8,10 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 venv/
+
+# Secrets (never commit)
+.env
+.env.*
 
 # OS / editor
 .DS_Store
