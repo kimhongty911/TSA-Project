@@ -1,0 +1,28 @@
+{
+  "selected_model": "SARIMA",
+  "selection_rule": "lowest mean validation MAE over all origins; RMSE breaks ties",
+  "validation_MAE": 68.4,
+  "validation_RMSE": 110.6,
+  "settings": {
+    "sarima_order": [
+      1,
+      1,
+      0
+    ],
+    "sarima_seasonal_order": [
+      1,
+      0,
+      1,
+      12
+    ],
+    "chosen_by": "lowest AIC on the training months (Jan 2007 - Nov 2020), d = 1, D = 0"
+  },
+  "protocol": {
+    "horizon_months": 12,
+    "origins": "every month; each origin forecasts the next 12 months in one go",
+    "fitting": "refit at every origin on all months up to the origin (expanding window)",
+    "validation_origins": "Nov 2020 - Nov 2022 (25), target months Dec 2020 - Nov 2023",
+    "test_origins": "Nov 2023 - Nov 2025 (25), target months Dec 2023 - Nov 2026"
+  },
+  "frozen_on": "2026-12-15"
+}
