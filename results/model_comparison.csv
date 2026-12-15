@@ -1,0 +1,8 @@
+model,selected,validation_MAE,validation_RMSE,test_MAE,test_RMSE,test_bias,horizon_months,protocol,validation_period,test_period,units
+SARIMA,True,68.4,110.6,222.9,297.8,-190.6,12,"rolling origin, monthly origins, 12-month forecasts, refit at each origin",Dec 2020 - Nov 2023 (25 origins),Dec 2023 - Nov 2026 (25 origins),KHR per kg
+Naive,False,69.0,110.9,224.6,303.3,-204.9,12,"rolling origin, monthly origins, 12-month forecasts, refit at each origin",Dec 2020 - Nov 2023 (25 origins),Dec 2023 - Nov 2026 (25 origins),KHR per kg
+SES,False,69.0,110.9,224.6,303.3,-204.9,12,"rolling origin, monthly origins, 12-month forecasts, refit at each origin",Dec 2020 - Nov 2023 (25 origins),Dec 2023 - Nov 2026 (25 origins),KHR per kg
+Drift,False,71.3,110.4,261.9,346.6,-249.3,12,"rolling origin, monthly origins, 12-month forecasts, refit at each origin",Dec 2020 - Nov 2023 (25 origins),Dec 2023 - Nov 2026 (25 origins),KHR per kg
+Seasonal naive,False,84.5,125.2,434.7,493.0,-285.0,12,"rolling origin, monthly origins, 12-month forecasts, refit at each origin",Dec 2020 - Nov 2023 (25 origins),Dec 2023 - Nov 2026 (25 origins),KHR per kg
+Holt (damped),False,87.6,131.0,213.2,280.0,-135.1,12,"rolling origin, monthly origins, 12-month forecasts, refit at each origin",Dec 2020 - Nov 2023 (25 origins),Dec 2023 - Nov 2026 (25 origins),KHR per kg
+Holt-Winters (damped),False,97.3,143.6,221.1,284.1,-139.5,12,"rolling origin, monthly origins, 12-month forecasts, refit at each origin",Dec 2020 - Nov 2023 (25 origins),Dec 2023 - Nov 2026 (25 origins),KHR per kg

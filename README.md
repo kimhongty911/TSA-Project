@@ -1,215 +1,196 @@
-# Rice Price Forecasting in Cambodia Using Time Series Analysis
+# TSA301 — Rice Price Forecasting in Cambodia Using Time Series Analysis
 
-A Year-3 Time Series Analysis (TSA301) semester project at the Royal University of Phnom Penh (DSE), Group 6.
-We use past monthly rice prices in Cambodia to **forecast the rice price for the next 12 months**, and we
-compare seven models to find which one forecasts best.
+DSE Year 3 — M1 | Group G06 | Royal University of Phnom Penh
 
----
+Built on the lecturer's Project Scaffold v9 (TSA301 Final Project Guide v9, 15 December 2026).
 
-## 1. Introduction
+## Project overview
 
-Rice is the most important food in Cambodia. It is the main food people eat every day, a big export,
-and the income of millions of farmers. When the rice price changes a lot, it affects everyone:
-farmers, sellers, the government, and poor families.
+Rice is Cambodia's main food and most important crop, so its price matters to farmers, millers, traders and poor
+households. **Rice traders, millers and farmer cooperatives** must decide when to sell or store rice and how much stock
+to keep, and the **Ministry of Commerce and MAFF** plan stocks, exports and support for poor households, all for the
+year ahead.
 
-This project asks one simple question:
+**Objective:** forecast the **national average rice price (KHR per kg) for the next 12 months**, compare a baseline
+with additional taught models under a fair, leakage-safe evaluation, and explain how the forecast and its uncertainty
+can support those decisions.
 
-> **What will the rice price in Cambodia be in the next 12 months?**
+**Main findings**
+- The price has a strong upward trend, a **weak** yearly season and sudden shocks (2008, 2011, 2023–2025).
+- On validation, **SARIMA(1,1,0)(1,0,1)12** was the best of seven models (MAE 68.4 KHR/kg), but only about 1% better
+  than the Naive baseline. On the held-out test it again beat Naive slightly (222.9 vs 224.6 KHR/kg).
+- **Forecast for Dec 2026 – Nov 2027:** about **2,040–2,100 KHR/kg** (roughly flat, a small rise). The 95% interval
+  widens from 1,943–2,144 next month to 1,521–2,686 in Nov 2027, and in the test years the real uncertainty was even
+  larger than these intervals.
 
-To answer it, we study the history of monthly rice prices (2007–2026), find the patterns inside the
-data, build several forecasting models, and test which model gives the best predictions. We do not
-just trust one model: we **compare models with numbers** and choose the winner with evidence.
+## Team
 
-**Why it matters for Cambodia**
-- **Farmers / millers:** decide the best time to sell or to store rice.
-- **Traders:** plan how much to buy and keep.
-- **Government (Ministry of Commerce, MAFF):** plan policy, stocks, and exports.
-- **Food security agencies (WFP/FAO):** get early warning when prices may rise and hurt poor families.
+Use your existing DSSA group.
 
----
-
-## 2. Project goal
-
-| Item | Our choice |
-|---|---|
-| **Target** (what we predict) | Monthly rice price in Cambodia, Riel (KHR) per kg (`c_rice` column) |
-| **Frequency** | Monthly (12 values per year) |
-| **Forecast horizon** | 12 months ahead (next 1 year) |
-| **Success** | The model must **beat the simple benchmarks** on months it has not seen |
-
----
-
-## 3. The data
-
-- **Source:** World Bank, *Real-Time Prices* dataset (catalog 8655):
-  https://microdata.worldbank.org/catalog/8655
-  (It combines WFP, FAO and Cambodian national price data.)
-- **Coverage:** Cambodia, 87 markets, **monthly, Jan 2007 → Nov 2026** (20,793 rows).
-- **Main column we use:** `c_rice` (cleaned "close" rice price, **no missing months**).
-- **File:** `Dataset/DataSet.csv` (about 30 MB). It is included in this repository so the notebook runs
-  straight away. All credit for the data goes to the World Bank and its partners; this project is not
-  endorsed by the World Bank.
-
----
-
-## 4. Models we compare
-
-We go from very simple models to stronger models. The simple ones are the **benchmarks** that the
-stronger models must beat.
-
-| # | Model | What it does | Why we include it |
-|---|---|---|---|
-| 1 | **Naive** | Every future month = last known price | Simplest benchmark |
-| 2 | **Seasonal naive** | Each month = same month last year | Benchmark for a yearly pattern (also used inside MASE) |
-| 3 | **Drift** | Last price + average monthly change | Benchmark with a trend |
-| 4 | **SES** (Simple Exponential Smoothing) | Weighted average, recent months count more; flat forecast | Level only |
-| 5 | **Holt (damped)** | Level + trend that slowly flattens | Captures the long rise in price |
-| 6 | **Holt-Winters** (damped) | Level + trend + yearly season | Seasonal smoothing model |
-| 7 | **SARIMA (1,1,1)(1,1,1)12** | Past prices + past errors + differencing, monthly and yearly | Classic seasonal statistical model |
-
----
-
-## 5. Results
-
-**1. The data:** the price has a **strong upward trend** (about 1,200 KHR/kg in 2007 to about 2,000 in
-2026, with a peak of 2,811 in Jan 2024) but only **weak seasonality** (STL seasonal strength = 0.03 on a
-0–1 scale). The big moves come from shocks such as the 2008 food crisis and the 2023–2024 spike.
-
-**2. Test on the last 12 months** (Dec 2025 – Nov 2026, lower is better):
-
-| Model | MAE | RMSE | MASE |
-|---|---|---|---|
-| Drift | 71.0 | 86.7 | 0.37 |
-| Naive | 91.1 | 112.3 | 0.47 |
-| SES | 91.1 | 112.3 | 0.47 |
-| SARIMA | 136.4 | 146.2 | 0.71 |
-| Holt (damped) | 161.9 | 192.7 | 0.84 |
-| Holt-Winters | 209.5 | 223.8 | 1.09 |
-| Seasonal naive | 224.0 | 292.4 | 1.17 |
-
-**3. Rolling cross-validation** (6 test windows of 12 months, a fairer test than one window):
-
-| Rank | Model | Mean MAE (KHR/kg) |
+| Name | GitHub username | Primary responsibility |
 |---|---|---|
-| 1 | **Naive** | **252.6** |
-| 1 | SES | 252.6 |
-| 3 | Holt (damped) | 258.0 |
-| 4 | Holt-Winters | 259.5 |
-| 5 | Drift | 273.6 |
-| 6 | SARIMA | 279.3 |
-| 7 | Seasonal naive | 429.2 |
+| *[Member 1 — to fill in]* | *[username]* | Data and exploration (notebooks 01–02), `data/README.md` |
+| *[Member 2 — to fill in]* | *[username]* | Baselines and models (notebooks 03–04), `src/forecasting.py` |
+| *[Member 3 — to fill in]* | *[username]* | Validation and evaluation (notebook 05) |
+| *[Member 4 — to fill in]* | *[username]* | Final forecast (notebook 06), README and presentation |
 
-**4. Best model: Naive** (tied with SES, which gives the same forecast here). Drift won the single test
-window but dropped to 5th in cross-validation, so its win was partly luck.
+## Data and forecasting task
 
-**5. Forecast for Dec 2026 – Nov 2027:** about **2,047 KHR/kg** per month. The 95% range is
-1,933 – 2,161 KHR/kg for next month and widens to 1,652 – 2,442 KHR/kg by Nov 2027.
+- **Source, licence and access date:** World Bank, *Monthly food price estimates by product and market*, Cambodia
+  (Real Time Food Prices), KHM_2021_RTFP_v02_M, version 2026-11-17 —
+  https://microdata.worldbank.org/catalog/8655. Open data: reuse allowed with attribution, no World Bank
+  endorsement implied. Accessed 13 December 2026. Full record: [`data/README.md`](data/README.md).
+- **Time index, units and frequency:** calendar month (first day), KHR per kg, monthly; Jan 2007 – Nov 2026 (239 months).
+- **Target variable:** national average rice price = mean of `c_rice` over the 86 real markets each month.
+- **Forecast horizon (number of periods):** 12 months, issued again every month.
+- **Expected use of forecast:** timing of sales and storage, stock planning, early warning for household support.
+- **Data quality and limitations:** no missing months, duplicates or missing values; the "Market Average" summary row
+  is removed so it is not counted twice. Only 23.9% of market-months are real survey prices; the World Bank estimates
+  the rest with a machine-learning model (in the training months the estimates follow the surveyed prices closely:
+  correlation 0.98). The last real survey is Oct 2026, so Nov 2026 is an estimate.
 
-![Rice price forecast for the next 12 months](results/figures/step7_future_forecast.png)
+## Methodology
 
-**Conclusion:** because the rice price is trend-dominated with weak seasonality, the more complex models
-do not beat the simple ones. The best forecast from past prices alone is "next month will be about the
-same as this month". A complex model is only useful if it beats the simple benchmarks, and here it does not.
+| Step | Notebook | What we do |
+|---|---|---|
+| Problem and data audit | [01](notebooks/project/01_data_exploration.ipynb) | Decision, target, horizon; timestamp, duplicate and missing-value checks; **test dates reserved first** |
+| Exploration (training months only) | [01](notebooks/project/01_data_exploration.ipynb) | Time plot, seasonal plots, lag plots, ACF/PACF, ADF and KPSS, STL (trend strength 0.71, seasonal strength 0.11) |
+| Preparation | [02](notebooks/project/02_data_preparation.ipynb) | 86-market average per month; no filling or transformation; unusual months kept; saved to `data/processed/` |
+| Baselines | [03](notebooks/project/03_baseline_forecasting.ipynb) | Naive, Seasonal naive, Drift |
+| Additional models | [04](notebooks/project/04_model_implementation.ipynb) | SES, Holt (damped), Holt-Winters (damped), SARIMA (orders by lowest AIC on training data) |
+| Validation, selection, test | [05](notebooks/project/05_model_evaluation.ipynb) | Fair-comparison checks, error checks, **frozen choice**, then one held-out test |
+| Final forecast | [06](notebooks/project/06_final_forecast.ipynb) | Refit on all months, 12-month forecast with 95% interval, interval check, decision support |
 
-**Limitations:** we used the national average (not one market), and price shocks come from world events
-that past prices cannot predict. **Next step:** try one specific market, or add outside information such
-as fuel or global rice prices.
+**Split (by time, about 70/15/15):** train Jan 2007 – Nov 2020 (167 months), validation Dec 2020 – Nov 2023 (36),
+test Dec 2023 – Nov 2026 (36).
 
----
+**Forecast protocol (identical for every model):** every month is a forecast origin. At each origin a model is refitted
+on all months up to the origin and forecasts the next **12 months in one go**; no actual price from inside those 12
+months is used. Validation uses 25 origins (Nov 2020 – Nov 2022) and the test uses 25 origins (Nov 2023 – Nov 2025),
+so each model is scored on 300 forecasts per period with MAE and RMSE in KHR per kg.
 
-## 6. Roadmap (step by step, mapped to the course)
+**Leakage safeguards**
+- Test dates were fixed before any price pattern was explored; exploration and SARIMA order selection use training months only.
+- Preparation learns nothing from the data (no filling, scaling or transforming), so no future information can enter.
+- `load_prepared_data()` in `src/forecasting.py` leaves out the test months unless asked, so notebooks 03–05 never load them before the freeze.
+- Every forecast uses only `price.loc[:origin]`; the code checks that all models are scored on exactly the same rows.
+- Selection rule fixed in advance: lowest mean validation MAE (RMSE breaks ties). The choice was saved in
+  `results/frozen_selection.json` and **committed (7329e69) before the test section was added and run**. We did not
+  change the model after seeing the test.
 
-All steps are in one notebook: `notebooks/rice_price_forecasting_all_steps.ipynb`.
-When it runs, it saves its charts to `results/figures/` and its tables to `results/tables/`.
+**Note on earlier work:** before Guide v9 was released, our first exploratory version (one notebook, in the commit
+history before 15 December) looked at the whole series, including what is now the test period. When we restructured
+the project to follow the guide, we reserved the test period first, redid the exploration on training data only, and
+chose the model with the fixed validation rule above.
 
-| Step | Course week | What we do | Saved results |
-|---|---|---|---|
-| 1. Data Preparation | W1–2 | Load the raw data, build one clean monthly rice series | `step1_rice_price_series.png` |
-| 2. Exploration / EDA | W2 | Time plot, seasonal plot, average by month, unusual months | `step2_*.png` (3 charts) |
-| 3. Autocorrelation & Stationarity | W3–4 | Lag plots, ACF/PACF, ADF test, differencing | `step3_*.png` (3 charts) |
-| 4. Decomposition | W7 | STL: trend + seasonal + remainder, seasonal strength | `step4_stl_decomposition.png` |
-| 5. Baselines & Accuracy | W5–6 | Time split, Naive / Seasonal naive / Drift, MAE / RMSE / MASE | `step5_baseline_forecasts.png`, `step5_baseline_scores.csv` |
-| 6. Forecasting Models | W9–10 | SES, Holt (damped), Holt-Winters, SARIMA | `step6_model_forecasts.png`, `step6_model_scores.csv` |
-| 7. Comparison & Conclusion | — | All 7 models, rolling cross-validation, best model, 12-month forecast, conclusion | `step7_best_model.png`, `step7_future_forecast.png`, `step7_test_comparison.csv`, `step7_cross_validation.csv`, `step7_future_forecast.csv` |
+## Results
 
----
+Validation: 25 origins, target months Dec 2020 – Nov 2023. Test: 25 origins, target months Dec 2023 – Nov 2026.
+Same protocol, horizon (12 months) and information for every model. MAE and RMSE in KHR per kg (lower is better).
+Full table: [`results/model_comparison.csv`](results/model_comparison.csv).
 
-## 7. Workflow
+| Model | Validation MAE | Validation RMSE | Test MAE | Test RMSE |
+|---|---:|---:|---:|---:|
+| **SARIMA(1,1,0)(1,0,1)12 — selected** | **68.4** | **110.6** | **222.9** | **297.8** |
+| Naive baseline | 69.0 | 110.9 | 224.6 | 303.3 |
+| SES | 69.0 | 110.9 | 224.6 | 303.3 |
+| Drift | 71.3 | 110.4 | 261.9 | 346.6 |
+| Seasonal naive | 84.5 | 125.2 | 434.7 | 493.0 |
+| Holt (damped) | 87.6 | 131.0 | 213.2 | 280.0 |
+| Holt-Winters (damped) | 97.3 | 143.6 | 221.1 | 284.1 |
 
-The whole course follows one idea: **Choose → Forecast → Compare → Justify.**
+**Interpretation**
+- **Simple beats complex here.** SES chose α = 1, so it is the same as Naive: the price moves almost like a random walk.
+  The season is weak, so the seasonal methods (Seasonal naive, Holt-Winters) add error instead of removing it.
+- **SARIMA was chosen on validation** and is only about 1% better than Naive, on both validation and test. Its
+  one-month-ahead validation errors are centred near zero with no leftover pattern (Ljung-Box p = 0.96).
+- **The test years were much harder.** They start at the 2023–24 price spike, after which prices fell by about
+  800 KHR/kg in 2025. Forecasts made at the high prices expected them to stay high, so every model forecast too
+  high and the errors were about three times larger than in validation. Holt (damped) had the lowest test MAE, but
+  we kept the frozen choice: switching now would be tuning on the test.
+- **Errors grow with the horizon:** in the test, about 50 KHR/kg one month ahead and about 400 KHR/kg a year ahead.
 
-```
-  Load data
-      ↓
-  Clean (one national monthly series, check for gaps)
-      ↓
-  Split by TIME  →  TRAIN (older months)  |  TEST (newest 12 months)   ← never split randomly
-      ↓
-  Fit each model on TRAIN only
-      ↓
-  Forecast the TEST months
-      ↓
-  Measure the error (MAE, RMSE, MASE)
-      ↓
-  Compare all models in one table + rolling cross-validation
-      ↓
-  Pick the winner, forecast the next 12 months, explain, state limitations
-```
+Plots: [validation forecasts](results/figures/04_model_validation_forecasts.png),
+[validation MAE by step](results/figures/05_validation_mae_by_step.png),
+[test forecasts](results/figures/05_test_forecasts.png), [test MAE by step](results/figures/05_test_mae_by_step.png).
 
-**Golden rule:** the test months are hidden while training. We never let the model "see the future".
+## Final forecast and decision support
 
----
+SARIMA(1,1,0)(1,0,1)12 refitted on all 239 months (Jan 2007 – Nov 2026), forecast origin Nov 2026.
+All 12 months: [`results/forecasts.csv`](results/forecasts.csv).
 
-## 8. How we measure success
+| Month | Forecast (KHR/kg) | 95% interval |
+|---|---:|---|
+| Dec 2026 | 2,044 | 1,943 – 2,144 |
+| Feb 2027 | 2,040 | 1,799 – 2,280 |
+| May 2027 | 2,062 | 1,675 – 2,448 |
+| Aug 2027 | 2,091 | 1,597 – 2,586 |
+| Nov 2027 | 2,103 | 1,521 – 2,686 |
 
-- **MAE:** average size of the error, in KHR/kg (easy to explain).
-- **RMSE:** like MAE, but punishes big misses more.
-- **MASE:** our MAE divided by the typical error of the seasonal naive method on the training data.
-  Below 1 means we beat that benchmark.
+![Rice price forecast, Dec 2026 – Nov 2027](results/figures/06_final_forecast.png)
 
----
+- **Interpretation:** prices are expected to stay roughly flat, around 2,040–2,100 KHR/kg, with a small rise (+3% over the year).
+- **Uncertainty:** in the test years the real price fell inside the model's 95% interval only 79% of the time
+  (92% one month ahead, 64% twelve months ahead). The true uncertainty, especially a year ahead, is wider than the band.
+- **Practical use:** the next 1–3 months are fairly reliable (test error about 50–120 KHR/kg) for buying and selling
+  decisions. For the whole year, treat the forecast as a "no new shock" scenario: plan for prices anywhere between
+  about 1,500 and 2,700 KHR/kg, do not hold large stocks in the hope of a big rise, and update the forecast every month.
+- **Assumptions and limitations:** past patterns continue and no new shock happens (world rice markets, export bans or
+  poor harvests can break this); a national average hides differences between markets; most values are World Bank
+  estimates; Nov 2026 itself is an estimate.
+- **Next improvements:** forecast single markets or provinces; add outside information (world rice prices, fuel
+  prices, exchange rate); build intervals that are wide enough for shock periods.
 
-## 9. Project structure
+## Repository setup and reproduction
+
+1. Clone the repository (or download its ZIP) and open a terminal in its root folder.
+2. Install the packages: `python -m pip install -r requirements.txt` (tested with **Python 3.13.5**, pandas 2.3.1,
+   numpy 2.3.1, matplotlib 3.10.3, statsmodels 0.14.6, scipy 1.16.1, jupyter 1.1.1).
+3. Run `jupyter notebook` and run the notebooks in `notebooks/project/` **in order: 01 → 02 → 03 → 04 → 05 → 06**.
+   Notebooks 04 and 05 take about one minute each. The data are already in `data/raw/`; to download them again, follow
+   [`data/README.md`](data/README.md).
+4. Google Colab: see [`docs/getting_started.md`](docs/getting_started.md) (the first cell of each notebook clones this repository).
+5. We tested the workflow from a fresh clone of this repository: all six notebooks run without errors and reproduce
+   the files in `results/`.
 
 ```
 TSA-Project/
-├── README.md                                      ← this file (overview)
-├── requirements.txt                               ← Python packages
-├── .gitignore
-├── rice_price_forecasting_all_steps_colab.ipynb   ← the same notebook for Google Colab
-├── Dataset/
-│   └── DataSet.csv                                ← raw price data (World Bank)
-├── notebooks/
-│   └── rice_price_forecasting_all_steps.ipynb     ← the whole project, Steps 1–7
-└── results/                                       ← made by the notebook when it runs
-    ├── figures/                                   ← 12 charts (step1_… to step7_…)
-    └── tables/                                    ← 5 tables (.csv)
+├── README.md, requirements.txt, .gitignore
+├── data/
+│   ├── README.md                      ← dataset record: source, licence, columns, checks
+│   ├── raw/KHM_RTFP_mkt_2007_2026-11-17.csv
+│   └── processed/rice_price_monthly.csv   ← made by notebook 02
+├── notebooks/project/                 ← 01 to 06, run in order
+├── src/forecasting.py                 ← forecasting methods, rolling-origin evaluation, metrics
+├── results/
+│   ├── README.md
+│   ├── model_comparison.csv           ← one row per model: validation and test MAE/RMSE
+│   ├── forecasts.csv                  ← Dec 2026 – Nov 2027 forecast with 95% interval
+│   ├── frozen_selection.json          ← model choice frozen before the test
+│   ├── model_settings.json            ← SARIMA orders chosen on training data
+│   ├── predictions/                   ← every validation and test forecast
+│   └── figures/                       ← labelled plots from notebooks 01–06
+└── docs/                              ← proposal, contributions, checklist, rubrics, guides
 ```
 
-## 10. How to run
+**Checkpoint commits:** A3.1 + A3.2 — `41fa8e2`; model choice frozen (A3.3) — `7329e69`; test evaluation and final
+forecast — the commit after `7329e69`. Submit the link to the latest commit (or a dated tag) at each deadline.
 
-**On your computer (Jupyter or VS Code):**
+## Contributions
 
-```
-pip install -r requirements.txt
-```
+See [team contributions](docs/team_contributions.md).
 
-Then open `notebooks/rice_price_forecasting_all_steps.ipynb` and run all cells. It reads the data from
-`Dataset/DataSet.csv` and saves every chart and table into `results/`.
+## References and AI use
 
-**In Google Colab:**
-
-1. Download `Dataset/DataSet.csv` from this repository.
-2. Upload `rice_price_forecasting_all_steps_colab.ipynb` to Colab (File → Upload notebook).
-3. Click **Runtime → Run all**.
-4. When the **Choose Files** button appears, pick `DataSet.csv`.
-   (Or put `DataSet.csv` in Google Drive and use the Drive option written in the notebook.)
-
-The Colab version shows the same charts and tables, but does not save them into `results/`.
-
-## 11. Tools & references
-
-- **Python:** pandas, numpy, matplotlib, statsmodels.
-- **Textbook:** Hyndman & Athanasopoulos, *Forecasting: Principles and Practice* (2nd ed.).
-- **Data:** World Bank, Real-Time Prices (catalog 8655).
-- **Course:** TSA301, Year 3, Royal University of Phnom Penh (DSE).
+- **Data:** Andrée, B. P. J. (2021). *Monthly food price estimates by product and market* (Version 2026-11-17).
+  KHM_2021_RTFP_v02_M. Washington, DC: World Bank Microdata Library. https://doi.org/10.48529/2ZH0-JF55
+- **Methods:** Hyndman, R. J. & Athanasopoulos, G., *Forecasting: Principles and Practice* (2nd and 3rd ed.),
+  https://otexts.com/fpp3/ — baselines, exponential smoothing, ARIMA, time series cross-validation, STL strength measures.
+- **Software:** pandas, numpy, matplotlib and statsmodels (`SimpleExpSmoothing`, `Holt`, `ExponentialSmoothing`,
+  `SARIMAX`, `STL`, `adfuller`, `kpss`, `acorr_ljungbox`).
+- **Course material:** TSA301 lecture slides and the lecturer's Project Scaffold v9 (structure, headings and prompts of
+  the project notebooks and `docs/`).
+- **AI assistance:** we used Claude (an AI assistant made by Anthropic) to help plan the repository structure and to
+  draft code, notebook explanations and documentation. We ran every notebook ourselves, checked the outputs against the
+  data and the plots, and each member can explain and change the code. *[Team: check that this statement describes
+  exactly how you used AI tools, and edit it if needed.]*
