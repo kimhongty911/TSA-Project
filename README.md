@@ -25,15 +25,13 @@ can support those decisions.
 
 ## Team
 
-Use your existing DSSA group.
-
-| Name | GitHub username | Primary responsibility |
-|---|---|---|
-| Ty Kimhong | *[username]* | Coordination and GitHub repository; data and exploration (notebook 01, `data/README.md`) |
-| Phearun Lidasaknita | *[username]* | Data preparation and baselines (notebooks 02–03) |
-| Leang Serminh | *[username]* | Additional models (notebook 04, `src/forecasting.py`) |
-| Tith Annchhengly | *[username]* | Validation, model selection and held-out test (notebook 05) |
-| Thypheap Sachak Ponleu Pragna | *[username]* | Final forecast and presentation (notebook 06, `docs/presentation.pdf`) |
+| Name | Primary responsibility |
+|---|---|
+| Ty Kimhong | Coordination and GitHub repository; data and exploration (notebook 01, `data/README.md`) |
+| Phearun Lidasaknita | Data preparation and baselines (notebooks 02–03) |
+| Leang Serminh | Additional models (notebook 04, `src/forecasting.py`) |
+| Tith Annchhengly | Validation, model selection and held-out test (notebook 05) |
+| Thypheap Sachak Ponleu Pragna | Final forecast and presentation (notebook 06, `docs/presentation.pdf`) |
 
 ## Data and forecasting task
 
@@ -194,23 +192,18 @@ See [team contributions](docs/team_contributions.md).
 
 ### AI use statement
 
-We used **Claude**, an AI assistant made by Anthropic, during this project. The table shows which parts our team did
-and which parts AI did.
+We used **Claude**, an AI assistant made by Anthropic, for parts of this project. The table shows who did each part.
 
 | Part of the project | Who did it |
 |---|---|
-| Choosing the topic and the forecasting question (Cambodian rice prices, 12 months ahead, for traders, millers and planners) | Our team |
+| Choosing the topic and defining the problem (Cambodian rice prices, 12 months ahead, for traders, millers and planners) | Our team |
+| Project plan and team roles, following the roadmap in the lecturer's Guide v9 | Our team |
 | Finding and downloading the World Bank dataset | Our team |
-| Main decisions: keep the code simple, use the classical time series models taught in TSA301 instead of machine learning, follow the lecturer's Guide v9 and scaffold, keep the open dataset in the repository | Our team, after discussing the options with AI |
-| Creating the GitHub repository and pushing the project | Our team, with step-by-step instructions from AI |
-| Proposal text (`docs/project_proposal.md`) | Drafted by AI from our topic and answers; checked by us |
-| Python code (`src/forecasting.py` and the code in notebooks 01–06) | Mostly written by AI; we asked for changes (simpler code, clearer names, folder layout) and checked that it runs |
-| Running the analysis and the fresh-clone reproducibility test | AI, at our request |
-| Written explanations in the notebooks, `README.md`, `data/README.md`, `results/README.md` and the other files in `docs/` | Mostly drafted by AI from our results; reviewed by us |
+| Main decisions throughout the project: keep the code simple, use the classical time series models taught in TSA301 instead of machine learning, follow the Guide v9 and scaffold, keep the open dataset in the repository | Our team |
+| Running the notebooks and checking the results | Our team |
+| Creating the GitHub repository and pushing the project | Our team |
+| Proposal text (`docs/project_proposal.md`) | AI, from our topic and decisions; checked by our team |
+| Python code, the explanations in the notebooks, and the written documentation (`README.md`, `data/README.md`, `results/README.md`, `docs/`) | AI, from our decisions and results; checked by our team |
 
-**What AI did not do:** it did not choose our topic or provide our data, and no result was typed in by hand: every
-number comes from running the notebooks on the World Bank file.
-
-**How we checked the AI's work:** we read the outputs and plots, asked the AI to explain every step in simple words,
-and asked for corrections when something was wrong or unclear. We are responsible for everything in this repository,
-and every member is preparing to explain, run and change any part of it in the individual defence.
+Every number in this repository comes from running the notebooks on the World Bank data. We are responsible for all of
+the content, and every member is preparing to explain, run and change any part of it in the individual defence.

@@ -13,7 +13,7 @@ Work in `notebooks/project/01_data_exploration.ipynb`.
 - [x] Data source, access/licence, date range, observation count, missing values, duplicate timestamps and gaps
 - [x] Reserve final test dates before target-pattern exploration for model selection; use training data for modelling EDA
 - [x] Initial time plot with labelled axes/units and interpretation; suitable dataset justification
-- [ ] GitHub README, proposal, team roles, contribution log and data documentation *(member names and roles added; GitHub usernames and who-did-what still to add)*
+- [ ] GitHub README, proposal, team roles, contribution log and data documentation *(member names and roles added; who did each task still to add to the contribution log)*
 
 ## A3.2 — Due 25 Dec (5%)
 Complete project notebooks 02–04.
