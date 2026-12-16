@@ -13,7 +13,7 @@ Work in `notebooks/project/01_data_exploration.ipynb`.
 - [x] Data source, access/licence, date range, observation count, missing values, duplicate timestamps and gaps
 - [x] Reserve final test dates before target-pattern exploration for model selection; use training data for modelling EDA
 - [x] Initial time plot with labelled axes/units and interpretation; suitable dataset justification
-- [ ] GitHub README, proposal, team roles, contribution log and data documentation *(done except member names, GitHub usernames and who-did-what)*
+- [ ] GitHub README, proposal, team roles, contribution log and data documentation *(member names and roles added; GitHub usernames and who-did-what still to add)*
 
 ## A3.2 — Due 25 Dec (5%)
 Complete project notebooks 02–04.
@@ -21,7 +21,7 @@ Complete project notebooks 02–04.
 - [x] Naive or seasonal naive baseline appropriate to horizon
 - [x] At least one additional previously learned model (e.g. SES, AR or MA), justified
 - [x] Comparable preliminary validation predictions, MAE/RMSE and plot
-- [ ] Runnable notebook and dependency information; meaningful commits and contribution log *(notebooks and versions done; contribution log needs member names)*
+- [ ] Runnable notebook and dependency information; meaningful commits and contribution log *(notebooks and versions done; contribution log needs who did each task)*
 
 Submit the repository link via the lecturer-announced channel; grant lecturer access. Advanced models are not required at this stage.
 
@@ -39,7 +39,7 @@ Complete project notebook 06 and verify the entire project workflow.
 - [x] `results/model_comparison.csv`, `results/forecasts.csv` and labelled plots in `results/figures/`
 - [x] Forecast dates, units, intended decision, uncertainty and limitations explained
 - [ ] `docs/presentation.pdf` and contribution evidence; every member prepared for individual defence *(slides still to make)*
-- [x] AI assistance, external code and data acknowledged; optional deployment is ungraded *(team: confirm the AI statement in README)*
+- [x] AI assistance, external code and data acknowledged; optional deployment is ungraded *(AI use statement in README: who did which part)*
 - [ ] Repository accessible; checkpoint commit/tag recorded; each member ready to demonstrate work *(invite members and the lecturer on GitHub)*
 
 For **each** checkpoint, submit the repository link with a dated commit or tag via the lecturer-announced channel. The registration is ungraded. See `assessment_rubrics.md` for the existing criteria and five performance levels.

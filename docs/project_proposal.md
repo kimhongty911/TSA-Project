@@ -1,6 +1,6 @@
 # A3.1 — Project proposal
 
-- **Group and team members:** Group 6 — see the team table in `README.md` *(names and GitHub usernames to be completed by the team)*
+- **Group and team members:** Group 6 — Ty Kimhong, Phearun Lidasaknita, Leang Serminh, Tith Annchhengly, Thypheap Sachak Ponleu Pragna (roles and GitHub usernames: team table in `README.md`)
 - **Project title:** Rice Price Forecasting in Cambodia Using Time Series Analysis
 - **Problem and intended decision-maker:** Rice is Cambodia's main food and crop, and its price affects farmers,
   millers, traders and poor households. Rice traders, millers and farmer cooperatives need to decide when to sell or

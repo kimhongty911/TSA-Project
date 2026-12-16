@@ -29,10 +29,11 @@ Use your existing DSSA group.
 
 | Name | GitHub username | Primary responsibility |
 |---|---|---|
-| *[Member 1 — to fill in]* | *[username]* | Data and exploration (notebooks 01–02), `data/README.md` |
-| *[Member 2 — to fill in]* | *[username]* | Baselines and models (notebooks 03–04), `src/forecasting.py` |
-| *[Member 3 — to fill in]* | *[username]* | Validation and evaluation (notebook 05) |
-| *[Member 4 — to fill in]* | *[username]* | Final forecast (notebook 06), README and presentation |
+| Ty Kimhong | *[username]* | Coordination and GitHub repository; data and exploration (notebook 01, `data/README.md`) |
+| Phearun Lidasaknita | *[username]* | Data preparation and baselines (notebooks 02–03) |
+| Leang Serminh | *[username]* | Additional models (notebook 04, `src/forecasting.py`) |
+| Tith Annchhengly | *[username]* | Validation, model selection and held-out test (notebook 05) |
+| Thypheap Sachak Ponleu Pragna | *[username]* | Final forecast and presentation (notebook 06, `docs/presentation.pdf`) |
 
 ## Data and forecasting task
 
@@ -190,7 +191,26 @@ See [team contributions](docs/team_contributions.md).
   `SARIMAX`, `STL`, `adfuller`, `kpss`, `acorr_ljungbox`).
 - **Course material:** TSA301 lecture slides and the lecturer's Project Scaffold v9 (structure, headings and prompts of
   the project notebooks and `docs/`).
-- **AI assistance:** we used Claude (an AI assistant made by Anthropic) to help plan the repository structure and to
-  draft code, notebook explanations and documentation. We ran every notebook ourselves, checked the outputs against the
-  data and the plots, and each member can explain and change the code. *[Team: check that this statement describes
-  exactly how you used AI tools, and edit it if needed.]*
+
+### AI use statement
+
+We used **Claude**, an AI assistant made by Anthropic, during this project. The table shows which parts our team did
+and which parts AI did.
+
+| Part of the project | Who did it |
+|---|---|
+| Choosing the topic and the forecasting question (Cambodian rice prices, 12 months ahead, for traders, millers and planners) | Our team |
+| Finding and downloading the World Bank dataset | Our team |
+| Main decisions: keep the code simple, use the classical time series models taught in TSA301 instead of machine learning, follow the lecturer's Guide v9 and scaffold, keep the open dataset in the repository | Our team, after discussing the options with AI |
+| Creating the GitHub repository and pushing the project | Our team, with step-by-step instructions from AI |
+| Proposal text (`docs/project_proposal.md`) | Drafted by AI from our topic and answers; checked by us |
+| Python code (`src/forecasting.py` and the code in notebooks 01–06) | Mostly written by AI; we asked for changes (simpler code, clearer names, folder layout) and checked that it runs |
+| Running the analysis and the fresh-clone reproducibility test | AI, at our request |
+| Written explanations in the notebooks, `README.md`, `data/README.md`, `results/README.md` and the other files in `docs/` | Mostly drafted by AI from our results; reviewed by us |
+
+**What AI did not do:** it did not choose our topic or provide our data, and no result was typed in by hand: every
+number comes from running the notebooks on the World Bank file.
+
+**How we checked the AI's work:** we read the outputs and plots, asked the AI to explain every step in simple words,
+and asked for corrections when something was wrong or unclear. We are responsible for everything in this repository,
+and every member is preparing to explain, run and change any part of it in the individual defence.
