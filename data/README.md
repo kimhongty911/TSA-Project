@@ -41,17 +41,29 @@ notebooks 03–06 use is in `processed/` and is rebuilt by `notebooks/project/02
 | `adm1_name` | Province | text |
 | `mkt_name` | Market ("Market Average" = World Bank summary row) | text |
 | `currency` | Currency of the prices | always "KHR" (Cambodian riel) |
-| `rice` | Rice price that was **really surveyed**; empty when there was no survey | KHR per kg |
-| `c_rice` | Monthly rice price **estimate** ("close" price), complete for every market and month | KHR per kg |
-| `last_survey_point` | Last month with a real survey in this file | text ("Oct 2026") |
+| `rice` | Price of rice (mixed, low quality) that was **really surveyed**; empty when there was no survey | KHR per kg |
+| `c_rice` | Monthly price **estimate** ("close" price) of the same rice, complete for every market and month: **our target** | KHR per kg |
+| `last_survey_point` | Last month with a real survey in this file, for **any** product (for rice it is Sep 2026) | text ("Oct 2026") |
 
 Not used: `o_rice`, `h_rice`, `l_rice` (the catalog says open, high, low and close estimates of each month's price are
 provided), `rice_fao` and `c_rice_fao` (FAO's rice series), `inflation_rice`, `trust_rice`, and the other 15 products.
 
+**Which rice?** The World Bank catalog names the product `rice` **"Rice (mixed, low quality)"**, unit kg; the file's
+`components` column also lists it as `rice (1 KG)`. The catalog does not say whether the prices are retail or
+wholesale, so we do not claim either. `rice_fao` is a different series ("Rice (Mix)", from FAO) that we do not use.
+
 ## Primary forecasting target and horizon
 
-- **Target:** national average rice price = simple mean of `c_rice` over the 86 real markets, each month. **KHR per kg.**
-- **Horizon:** 12 months ahead, re-issued every month.
+| Item | Definition |
+|---|---|
+| Target | National average monthly rice price in Cambodia |
+| Rice type | Rice (mixed, low quality) |
+| Price variable | `c_rice`, the World Bank's monthly "close" price estimate for each market. We do not use the surveyed price `rice` as the target: it exists for only 23.9% of market-months, so its average would mix different markets from month to month. We use it to check `c_rice` (training months: correlation 0.98, average gap 30 KHR/kg) |
+| Markets and averaging | Simple (unweighted) average of the same 86 markets in 25 provinces, each month on its own. The World Bank "Market Average" row is not used: it is a summary, not a market, and the catalog does not say how it is calculated. The median of the 86 markets gives almost the same series (training months: average gap 10 KHR/kg) |
+| Unit | Cambodian riel per kilogram (KHR/kg), nominal: not adjusted for inflation |
+| Historical coverage | Jan 2007 – Nov 2026, 239 months, no gaps (real survey coverage: see the quality checks below) |
+| Horizon | 12 months ahead, re-issued every month |
+| Evaluation | Chronological: train, validation and test periods in date order (never shuffled); rolling-origin 12-month forecasts |
 
 ## Quality checks (notebook 01) and planned handling
 
@@ -63,8 +75,8 @@ provided), `rice_fao` and `c_rice_fao` (FAO's rice series), `inflation_rice`, `t
 | Missing `c_rice` values | 0 | none needed |
 | Value range | 870 – 3,235 KHR/kg, all positive | plausible, kept |
 | "Market Average" summary row | 239 rows | **removed**, so it is not counted twice |
-| Real survey coverage | only **23.9%** of market-months have a surveyed price; the World Bank estimates the rest with a machine-learning model | documented as a limitation; we checked the estimates against the surveyed prices (training months: correlation 0.98, average gap 30 KHR/kg) |
-| Last real survey | Oct 2026, so the Nov 2026 value is an estimate | documented |
+| Real survey coverage | only **23.9%** of market-months have a surveyed price; the World Bank estimates the rest with a machine-learning model. By year: about 10% in 2007–2012 (9 markets surveyed), 22–34% in 2013–2019, 37–44% in 2020–2024, 12–17% in 2025–2026 (table in notebook 01) | documented as a limitation; we checked the estimates against the surveyed prices (training months: correlation 0.98, average gap 30 KHR/kg) |
+| Last real rice survey | Sep 2026 (the file's `last_survey_point`, Oct 2026, is for all products) | documented: the Oct and Nov 2026 values are estimates |
 | Unusual months | large monthly moves in Feb 2008 and Oct 2011 – Jan 2012 (training data) | **kept**: real price shocks, not errors |
 
 Nothing is filled in, removed (except the summary row) or transformed. Estimated values may be revised by the World Bank

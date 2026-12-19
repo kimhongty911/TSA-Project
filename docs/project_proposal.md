@@ -9,7 +9,15 @@
 - **Why a forecast is useful:** a 12-month price outlook, with its typical error and a 95% range, tells users whether
   prices are likely to stay flat, rise or fall, so they can time sales, size stocks and prepare support early instead
   of reacting after prices have moved.
-- **Target variable and units:** national average monthly rice price (mean of `c_rice` over 86 markets), **KHR per kg**.
+- **Target variable and units:** national average monthly rice price in Cambodia, defined as:
+  - **Rice type:** *Rice (mixed, low quality)*, the World Bank's name for the `rice` product in this dataset.
+  - **Price variable:** `c_rice`, the World Bank's monthly "close" price estimate for each market (complete for every
+    market and month). The surveyed price `rice` has gaps, so we use it only to check `c_rice`.
+  - **Markets and averaging:** simple (unweighted) average of the same 86 markets in 25 provinces, every month; the
+    World Bank "Market Average" summary row is not used.
+  - **Unit:** Cambodian riel per kilogram (**KHR per kg**), nominal (not adjusted for inflation).
+  - **Historical coverage:** Jan 2007 – Nov 2026, 239 months with no gaps; real survey prices for 23.9% of
+    market-months (about 10% in 2007–2012, 37–44% in 2020–2024, 12–17% in 2025–2026).
 - **Time index and frequency:** calendar month (first day of the month); **monthly**.
 - **Forecast horizon (periods and meaning):** **12 months** ahead (one year), issued again every month with the newest price.
 - **Dataset source, licence, time span, observation count:** World Bank, *Monthly food price estimates by product and
@@ -25,6 +33,10 @@
   surveyed) values; the national average hides differences between markets.
 - **Tentative baseline and model candidates:** baselines Naive, Seasonal naive and Drift; additional models SES, Holt
   (damped), Holt-Winters (damped) and SARIMA (added after the ARIMA lessons).
+- **Evaluation plan (chronological):** split by date, never shuffled: train Jan 2007 – Nov 2020, validation
+  Dec 2020 – Nov 2023, test Dec 2023 – Nov 2026. Rolling origin: at every month each model is refitted on the months up
+  to that month and forecasts the next 12 months. Models are compared with MAE and RMSE (KHR per kg) on validation; the
+  choice is frozen before the test period is used once.
 - **Team roles and next steps:** see "Team" in `README.md` and `docs/team_contributions.md`. Suggested split:
   data and exploration (notebooks 01–02), baselines and models (03–04), evaluation (05), final forecast, README and
   presentation (06).
@@ -41,6 +53,11 @@
   - Alternative: national food price index (Jan 2018 = 1) / monthly / 12 months / household food-cost and support planning.
 - **Duplicate check (registration list):** passed (topic approved by the lecturer)
 - **Approval status:** **Approved** (preferred topic: rice price forecasting in Cambodia)
+- **Lecturer feedback:** "Specify the rice type, price variable, market or aggregation method, unit and historical
+  coverage. Use chronological evaluation to validate the forecasts."
+- **Our response (19 Dec):** the full target definition is now under "Target variable and units" above, in `README.md`
+  and in `data/README.md`; notebook 01 prints the real survey coverage by year. The forecasts are validated
+  chronologically, as described under "Evaluation plan" above.
 - **Final test dates reserved before model-selection EDA:** Dec 2023 – Nov 2026 (notebook 01)
 
 ## Topic suggestions (Guide v9)

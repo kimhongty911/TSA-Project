@@ -39,14 +39,24 @@ can support those decisions.
   (Real Time Food Prices), KHM_2021_RTFP_v02_M, version 2026-11-17 —
   https://microdata.worldbank.org/catalog/8655. Open data: reuse allowed with attribution, no World Bank
   endorsement implied. Accessed 13 December 2026. Full record: [`data/README.md`](data/README.md).
-- **Time index, units and frequency:** calendar month (first day), KHR per kg, monthly; Jan 2007 – Nov 2026 (239 months).
-- **Target variable:** national average rice price = mean of `c_rice` over the 86 real markets each month.
-- **Forecast horizon (number of periods):** 12 months, issued again every month.
+- **Target variable:** the national average monthly rice price in Cambodia, defined exactly as follows.
+
+| Item | Definition |
+|---|---|
+| Rice type | *Rice (mixed, low quality)*: the World Bank's name for the `rice` product in this dataset |
+| Price variable | `c_rice`: the World Bank's monthly "close" price estimate for each market, complete for every market and month. The surveyed price (`rice`) has gaps, so we use it only to check `c_rice` |
+| Markets and averaging | Simple (unweighted) average of the same 86 markets in 25 provinces, every month. The World Bank "Market Average" summary row is not used. The median of the markets gives almost the same series (training months: average gap 10 KHR/kg) |
+| Unit | Cambodian riel per kilogram (KHR/kg), nominal (not adjusted for inflation) |
+| Time index and frequency | Calendar month (first day of the month), monthly |
+| Historical coverage | Jan 2007 – Nov 2026: 239 months, no gaps. Real survey prices: 23.9% of market-months; about 10% in 2007–2012 (9 markets), 22–34% in 2013–2019, 37–44% in 2020–2024, 12–17% in 2025–2026 |
+| Forecast horizon | 12 months, issued again every month |
+| Evaluation | Chronological: train, validation and test periods in date order (never shuffled), with rolling-origin 12-month forecasts |
+
 - **Expected use of forecast:** timing of sales and storage, stock planning, early warning for household support.
 - **Data quality and limitations:** no missing months, duplicates or missing values; the "Market Average" summary row
-  is removed so it is not counted twice. Only 23.9% of market-months are real survey prices; the World Bank estimates
-  the rest with a machine-learning model (in the training months the estimates follow the surveyed prices closely:
-  correlation 0.98). The last real survey is Oct 2026, so Nov 2026 is an estimate.
+  is removed so it is not counted twice. The World Bank estimates the market-months without a survey with a
+  machine-learning model (in the training months the estimates follow the surveyed prices closely: correlation 0.98).
+  The last real rice survey is Sep 2026, so the Oct and Nov 2026 values are estimates.
 
 ## Methodology
 
@@ -54,7 +64,7 @@ can support those decisions.
 |---|---|---|
 | Problem and data audit | [01](notebooks/project/01_data_exploration.ipynb) | Decision, target, horizon; timestamp, duplicate and missing-value checks; **test dates reserved first** |
 | Exploration (training months only) | [01](notebooks/project/01_data_exploration.ipynb) | Time plot, seasonal plots, lag plots, ACF/PACF, ADF and KPSS, STL (trend strength 0.71, seasonal strength 0.11) |
-| Preparation | [02](notebooks/project/02_data_preparation.ipynb) | 86-market average per month; no filling or transformation; unusual months kept; saved to `data/processed/` |
+| Preparation | [02](notebooks/project/02_data_preparation.ipynb) | Simple average of the 86 markets per month; no filling or transformation; unusual months kept; saved to `data/processed/` |
 | Baselines | [03](notebooks/project/03_baseline_forecasting.ipynb) | Naive, Seasonal naive, Drift |
 | Additional models | [04](notebooks/project/04_model_implementation.ipynb) | SES, Holt (damped), Holt-Winters (damped), SARIMA (orders by lowest AIC on training data) |
 | Validation, selection, test | [05](notebooks/project/05_model_evaluation.ipynb) | Fair-comparison checks, error checks, **frozen choice**, then one held-out test |
@@ -136,7 +146,7 @@ All 12 months: [`results/forecasts.csv`](results/forecasts.csv).
   about 1,500 and 2,700 KHR/kg, do not hold large stocks in the hope of a big rise, and update the forecast every month.
 - **Assumptions and limitations:** past patterns continue and no new shock happens (world rice markets, export bans or
   poor harvests can break this); a national average hides differences between markets; most values are World Bank
-  estimates; Nov 2026 itself is an estimate.
+  estimates, including the last two months (Oct and Nov 2026).
 - **Next improvements:** forecast single markets or provinces; add outside information (world rice prices, fuel
   prices, exchange rate); build intervals that are wide enough for shock periods.
 
@@ -146,11 +156,11 @@ All 12 months: [`results/forecasts.csv`](results/forecasts.csv).
 2. Install the packages: `python -m pip install -r requirements.txt` (tested with **Python 3.13.5**, pandas 2.3.1,
    numpy 2.3.1, matplotlib 3.10.3, statsmodels 0.14.6, scipy 1.16.1, jupyter 1.1.1).
 3. Run `jupyter notebook` and run the notebooks in `notebooks/project/` **in order: 01 → 02 → 03 → 04 → 05 → 06**.
-   Notebooks 04 and 05 take about one minute each. The data are already in `data/raw/`; to download them again, follow
-   [`data/README.md`](data/README.md).
+   Notebooks 04 and 05 are the slowest (under a minute each). The data are already in `data/raw/`; to download them
+   again, follow [`data/README.md`](data/README.md).
 4. Google Colab: see [`docs/getting_started.md`](docs/getting_started.md) (the first cell of each notebook clones this repository).
-5. We tested the workflow from a fresh clone of this repository: all six notebooks run without errors and reproduce
-   the files in `results/`.
+5. Last checked on 19 December 2026: from a fresh clone of this repository, all six notebooks run without errors and
+   reproduce every file in `results/` exactly.
 
 ```
 TSA-Project/
@@ -172,10 +182,14 @@ TSA-Project/
 └── docs/                              ← proposal, contributions, checklist, rubrics, guides
 ```
 
-**Checkpoint commits:** A3.1 + A3.2 — `41fa8e2`; model choice frozen (A3.3) — `7329e69`; test evaluation and final
-forecast — the commit after `7329e69`. Submit the link to the latest commit (or a dated tag) at each deadline.
+**Checkpoint submissions (one dated tag per checkpoint)**
 
-**Checkpoint submissions (dated tags):** A3.1 — tag `A3.1` (19 December 2026).
+| Checkpoint | Due | Dated tag |
+|---|---|---|
+| A3.1 Problem and data | 21 Dec 2026 | `A3.1` |
+| A3.2 Baseline and models | 25 Dec 2026 | `A3.2` (added at submission) |
+| A3.3 Validation and evaluation | 30 Dec 2026 | `A3.3` (added at submission); the model choice was frozen in commit `7329e69` before the test in `c21acf7` |
+| A4.1 Final portfolio | 4 Jan 2027 | `A4.1` (added at submission) |
 
 ## Contributions
 

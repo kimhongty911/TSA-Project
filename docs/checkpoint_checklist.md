@@ -4,16 +4,16 @@ Status updated by Group 6 on 19 December 2026. *Items in italics are still open.
 ## Registration — Due 17 Dec (ungraded)
 - [x] Preferred and alternative topics, sources and categories registered; no duplicate *(topic approved)*
 - [x] Category limit checked (maximum two groups); substantially identical dataset/target/objective combinations excluded *(topic approved)*
-- [x] Status recorded; first suitable proposal gets priority; target approval 18 Dec *(Approved, recorded in `project_proposal.md`)*
+- [x] Status recorded; first suitable proposal gets priority; target approval 18 Dec *(Approved with feedback; feedback and our response recorded in `project_proposal.md`)*
 - [x] Preliminary data checks and setup may continue while pending; do not finalize topic or model until approved; flag pending status in A3.1
 
 ## A3.1 — Due 21 Dec (5%)
 Work in `notebooks/project/01_data_exploration.ipynb`.
-- [x] Real-world decision, target, units, frequency and forecast horizon
-- [x] Data source, access/licence, date range, observation count, missing values, duplicate timestamps and gaps
+- [x] Real-world decision, target, units, frequency and forecast horizon *(full target definition: rice type, price variable, averaging, unit, coverage)*
+- [x] Data source, access/licence, date range, observation count, missing values, duplicate timestamps and gaps *(survey coverage by year in notebook 01)*
 - [x] Reserve final test dates before target-pattern exploration for model selection; use training data for modelling EDA
 - [x] Initial time plot with labelled axes/units and interpretation; suitable dataset justification
-- [x] GitHub README, proposal, team roles, contribution log and data documentation *(submitted as tag `A3.1`)*
+- [x] GitHub README, proposal, team roles, contribution log and data documentation *(tag `A3.1`)*
 
 ## A3.2 — Due 25 Dec (5%)
 Complete project notebooks 02–04.

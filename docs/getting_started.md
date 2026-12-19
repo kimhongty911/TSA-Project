@@ -12,8 +12,8 @@ python -m pip install -r requirements.txt
 jupyter notebook
 ```
 Open `notebooks/project/` and run the notebooks **in order: 01 → 02 → 03 → 04 → 05 → 06** (Kernel → Restart & Run All in each).
-The setup cell in every notebook finds the repository root by itself. Notebooks 04 and 05 take about one minute each
-(they refit every model at 25 forecast origins).
+The setup cell in every notebook finds the repository root by itself. Notebooks 04 and 05 are the slowest, under a
+minute each (they refit every model at 25 forecast origins).
 
 We tested the workflow with Python 3.13.5 and the exact package versions in `requirements.txt`.
 
