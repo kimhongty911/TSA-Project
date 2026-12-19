@@ -40,6 +40,6 @@ Complete project notebook 06 and verify the entire project workflow.
 - [x] Forecast dates, units, intended decision, uncertainty and limitations explained
 - [ ] `docs/presentation.pdf` and contribution evidence; every member prepared for individual defence *(slides still to make)*
 - [x] AI assistance, external code and data acknowledged; optional deployment is ungraded *(AI use statement in README: who did which part)*
-- [ ] Repository accessible; checkpoint commit/tag recorded; each member ready to demonstrate work *(invite members and the lecturer on GitHub; add each member's GitHub username to the README team table)*
+- [ ] Repository accessible; checkpoint commit/tag recorded; each member ready to demonstrate work *(invite members and the lecturer on GitHub)*
 
 For **each** checkpoint, submit the repository link with a dated commit or tag via the lecturer-announced channel. The registration is ungraded. See `assessment_rubrics.md` for the existing criteria and five performance levels.
