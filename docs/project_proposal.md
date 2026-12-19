@@ -39,8 +39,8 @@
 - **Target / frequency / horizon / intended decision for each:**
   - Preferred: national rice price (KHR/kg) / monthly / 12 months / when to sell, store and stock rice; support planning.
   - Alternative: national food price index (Jan 2018 = 1) / monthly / 12 months / household food-cost and support planning.
-- **Duplicate check (registration list):** *to be checked by the team on the registration sheet*
-- **Approval status:** Pending *(update to Approved / Revise when the lecturer replies)*
+- **Duplicate check (registration list):** passed (topic approved by the lecturer)
+- **Approval status:** **Approved** (preferred topic: rice price forecasting in Cambodia)
 - **Final test dates reserved before model-selection EDA:** Dec 2023 – Nov 2026 (notebook 01)
 
 ## Topic suggestions (Guide v9)

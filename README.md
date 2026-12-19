@@ -175,6 +175,8 @@ TSA-Project/
 **Checkpoint commits:** A3.1 + A3.2 — `41fa8e2`; model choice frozen (A3.3) — `7329e69`; test evaluation and final
 forecast — the commit after `7329e69`. Submit the link to the latest commit (or a dated tag) at each deadline.
 
+**Checkpoint submissions (dated tags):** A3.1 — tag `A3.1` (19 December 2026).
+
 ## Contributions
 
 See [team contributions](docs/team_contributions.md).
