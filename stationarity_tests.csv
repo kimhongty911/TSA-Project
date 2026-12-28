@@ -1,0 +1,5 @@
+series,ADF p-value,KPSS p-value,verdict
+price (level),0.0446,0.01,inconclusive
+log price,0.545,0.01,non-stationary
+1st difference of log,0.0,0.1,stationary
+1st + seasonal difference of log,0.0,0.1,stationary
