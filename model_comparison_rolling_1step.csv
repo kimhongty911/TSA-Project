@@ -1,5 +1,0 @@
-,MAE,RMSE,MAPE_%
-SARIMA,61.58,75.09,3.01
-Holt-Winters,62.41,77.76,3.05
-Naive,64.33,83.18,3.11
-Seasonal Naive,419.79,494.19,20.89
