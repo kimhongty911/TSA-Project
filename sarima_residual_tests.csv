@@ -1,5 +1,0 @@
-test,p-value,result
-Ljung-Box (lag 12),0.012736345155126392,fail
-Ljung-Box (lag 24),0.025320539926444674,fail
-Jarque-Bera (normality),6.379367282375346e-09,fail
-ARCH-LM (lag 12),0.016373233415122295,fail
