@@ -66,7 +66,7 @@ can support those decisions.
 | Exploration (training months only) | [01](notebooks/project/01_data_exploration.ipynb) | Time plot, seasonal plots, lag plots, ACF/PACF, ADF and KPSS, STL (trend strength 0.71, seasonal strength 0.11) |
 | Preparation | [02](notebooks/project/02_data_preparation.ipynb) | Simple average of the 86 markets per month; no filling or transformation; unusual months kept; saved to `data/processed/` |
 | Baselines | [03](notebooks/project/03_baseline_forecasting.ipynb) | Naive, Seasonal naive, Drift |
-| Additional models | [04](notebooks/project/04_model_implementation.ipynb) | SES, Holt (damped), Holt-Winters (damped), SARIMA (orders by lowest AIC on training data) |
+| Additional models | [04](notebooks/project/04_model_implementation.ipynb) | SES, Holt (damped), Holt-Winters (damped), SARIMA. We tried 36 SARIMA orders on the training data and kept the lowest AIC (1786.4). The tests and charts agree: d = 1 (ADF, KPSS), p = 1 (PACF), q = 0 (ACF) |
 | Validation, selection, test | [05](notebooks/project/05_model_evaluation.ipynb) | Fair-comparison checks, error checks, **frozen choice**, then one held-out test |
 | Final forecast | [06](notebooks/project/06_final_forecast.ipynb) | Refit on all months, 12-month forecast with 95% interval, interval check, decision support |
 
@@ -112,7 +112,10 @@ Full table: [`results/model_comparison.csv`](results/model_comparison.csv).
 - **Simple beats complex here.** SES chose α = 1, so it is the same as Naive: the price moves almost like a random walk.
   The season is weak, so the seasonal methods (Seasonal naive, Holt-Winters) add error instead of removing it.
 - **SARIMA was chosen on validation** and is only about 1% better than Naive, on both validation and test. Its
-  one-month-ahead validation errors are centred near zero with no leftover pattern (Ljung-Box p = 0.96).
+  one-month-ahead validation errors are centred near zero and show no clear pattern (Ljung-Box p = 0.96 at 6 lags).
+- **SARIMA still has weak points.** A small pattern is left in its training residuals (Ljung-Box p = 0.01 at lag 12; none
+  of the 36 orders we tried passes), and its two yearly terms change a lot between refits because the season is weak. So
+  the 95% interval may be too narrow. Details are in [notebook 05](notebooks/project/05_model_evaluation.ipynb).
 - **The test years were much harder.** They start at the 2023–24 price spike, after which prices fell by about
   800 KHR/kg in 2025. Forecasts made at the high prices expected them to stay high, so every model forecast too
   high and the errors were about three times larger than in validation. Holt (damped) had the lowest test MAE, but
@@ -159,8 +162,20 @@ All 12 months: [`results/forecasts.csv`](results/forecasts.csv).
    Notebooks 04 and 05 are the slowest (under a minute each). The data are already in `data/raw/`; to download them
    again, follow [`data/README.md`](data/README.md).
 4. Google Colab: see [`docs/getting_started.md`](docs/getting_started.md) (the first cell of each notebook clones this repository).
-5. Last checked on 19 December 2026: from a fresh clone of this repository, all six notebooks run without errors and
-   reproduce every file in `results/` exactly.
+5. Last checked on 1 January 2027: in a clean copy of this repository, all six notebooks run without errors in about one
+   minute and reproduce every file in `results/` exactly.
+
+### Streamlit app
+
+[`app/streamlit_app.py`](app/streamlit_app.py) shows the forecast, the price history, the model comparison and the past
+forecasts. It only reads the saved files in `data/` and `results/`; it does not fit any model. To run it on your computer:
+
+```
+python -m pip install -r app/requirements.txt
+python -m streamlit run app/streamlit_app.py
+```
+
+### Repository structure
 
 ```
 TSA-Project/
@@ -170,6 +185,8 @@ TSA-Project/
 │   ├── raw/KHM_RTFP_mkt_2007_2026-11-17.csv
 │   └── processed/rice_price_monthly.csv   ← made by notebook 02
 ├── notebooks/project/                 ← 01 to 06, run in order
+├── app/                               ← Streamlit app (streamlit_app.py) and its requirements.txt
+├── .streamlit/config.toml             ← colours of the app
 ├── src/forecasting.py                 ← forecasting methods, rolling-origin evaluation, metrics
 ├── results/
 │   ├── README.md
@@ -179,7 +196,7 @@ TSA-Project/
 │   ├── model_settings.json            ← SARIMA orders chosen on training data
 │   ├── predictions/                   ← every validation and test forecast
 │   └── figures/                       ← labelled plots from notebooks 01–06
-└── docs/                              ← proposal, contributions, checklist, rubrics, guides
+└── docs/                              ← proposal, presentation slides, contributions, checklist, rubrics, guides
 ```
 
 **Checkpoint submissions (one dated tag per checkpoint)**
@@ -220,6 +237,8 @@ We used **Claude**, an AI assistant made by Anthropic, for parts of this project
 | Creating the GitHub repository and pushing the project | Our team |
 | Proposal text (`docs/project_proposal.md`) | AI, from our topic and decisions; checked by our team |
 | Python code, the explanations in the notebooks, and the written documentation (`README.md`, `data/README.md`, `results/README.md`, `docs/`) | AI, from our decisions and results; checked by our team |
+| Presentation slides (`docs/presentation.pdf`) | AI, from our results |
+| Streamlit app (`app/`) | AI, from our saved results |
 
 Every number in this repository comes from running the notebooks on the World Bank data. We are responsible for all of
 the content, and every member is preparing to explain, run and change any part of it in the individual defence.

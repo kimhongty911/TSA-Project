@@ -1,0 +1,5 @@
+# Packages for the Streamlit app only (the notebooks use ../requirements.txt)
+streamlit==1.64.0
+pandas==2.3.1
+numpy==2.3.1
+altair==6.3.0
