@@ -37,6 +37,8 @@ These are validation and test forecasts, not future forecasts. The future foreca
 | `04_model_validation_forecasts.png` | SES, Holt, Holt-Winters and SARIMA forecasts from every validation origin |
 | `05_validation_mae_by_step.png` | Validation MAE by months ahead, all models |
 | `05_validation_one_step_errors.png` | One-month-ahead validation errors of the two best models |
+| `05_sarima_order_acf_pacf.png` | ACF and PACF of the monthly price change, used to explain the SARIMA orders |
+| `05_sarima_training_residuals.png` | SARIMA training residuals and their ACF |
 | `05_test_forecasts.png` | Selected model and Naive on the test period |
 | `05_test_mae_by_step.png` | Test MAE by months ahead |
 | `06_final_forecast.png` | Final forecast Dec 2026 – Nov 2027 with 95% interval |

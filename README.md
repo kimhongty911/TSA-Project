@@ -2,6 +2,8 @@
 
 DSE Year 3 — M1 | Group G06 | Royal University of Phnom Penh
 
+**Live app:** [tsa-project-rice-price-cambodia-g06.streamlit.app](https://tsa-project-rice-price-cambodia-g06.streamlit.app) | **Slides:** [`docs/presentation.pdf`](docs/presentation.pdf)
+
 Built on the lecturer's Project Scaffold v9 (TSA301 Final Project Guide v9, 15 December 2026).
 
 ## Project overview
@@ -168,7 +170,9 @@ All 12 months: [`results/forecasts.csv`](results/forecasts.csv).
 ### Streamlit app
 
 [`app/streamlit_app.py`](app/streamlit_app.py) shows the forecast, the price history, the model comparison and the past
-forecasts. It only reads the saved files in `data/` and `results/`; it does not fit any model. To run it on your computer:
+forecasts. It only reads the saved files in `data/` and `results/`; it does not fit any model.
+
+Open it online: <https://tsa-project-rice-price-cambodia-g06.streamlit.app>. If the app is asleep, click the button on the page to wake it up. To run it on your computer:
 
 ```
 python -m pip install -r app/requirements.txt
@@ -204,9 +208,9 @@ TSA-Project/
 | Checkpoint | Due | Dated tag |
 |---|---|---|
 | A3.1 Problem and data | 21 Dec 2026 | `A3.1` |
-| A3.2 Baseline and models | 25 Dec 2026 | `A3.2` (added at submission) |
-| A3.3 Validation and evaluation | 30 Dec 2026 | `A3.3` (added at submission); the model choice was frozen in commit `7329e69` before the test in `c21acf7` |
-| A4.1 Final portfolio | 4 Jan 2027 | `A4.1` (added at submission) |
+| A3.2 Baseline and models | 25 Dec 2026 | `A3.2` (tag added in January 2027; notebooks 02–04 were finished in commit `41fa8e2`, 15 December) |
+| A3.3 Validation and evaluation | 30 Dec 2026 | `A3.3` (tag added in January 2027; finished in commit `c6d2f22`, 15 December); the model choice was frozen in commit `7329e69` before the test in `c21acf7` |
+| A4.1 Final portfolio | 4 Jan 2027 | `A4.1` |
 
 ## Contributions
 
